@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --fb-bg: #F0F2F5;
+  --fb-card: #FFFFFF;
+  --fb-blue: #1877F2;
+  --fb-blue-hover: #166FE5;
+  --fb-blue-soft: #E7F3FF;
+  --fb-circle: #E4E6EB;
+  --fb-circle-hover: #D8DADF;
+  --fb-text: #050505;
+  --fb-muted: #65676B;
+  --fb-border: #CED0D4;
+  --fb-divider: #E4E6EB;
+  --fb-red: #E41E3F;
+  --fb-red-soft: #FEECEF;
+  --fb-green: #229A48;
+  --fb-green-soft: #E8F7EE;
+  --fb-amber: #C97A00;
+  --fb-amber-soft: #FEF5E6;
+  --fb-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --fb-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.14), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --fb-radius: 12px;
+}
+
+@layer base {
+  html {
+    font-family: "Noto Sans Thai", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--fb-bg);
+    color: var(--fb-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--fb-bg);
+    color: var(--fb-text);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", "Noto Sans Thai", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Facebook Card Surface */
+.fb-card {
+  background-color: var(--fb-card);
+  border-radius: var(--fb-radius);
+  box-shadow: var(--fb-shadow);
+}
+
+/* 2D Sticky Freeze Matrix Table for 300+ Tasks */
+.matrix-scroll-container {
+  position: relative;
+  overflow: auto;
+  max-height: calc(100vh - 280px);
+  min-height: 420px;
+  border: 1px solid var(--fb-divider);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.matrix-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.matrix-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #F7F8FA;
+  border-bottom: 2px solid #D8DADF;
+  border-right: 1px solid #EAECEF;
+}
+
+.matrix-table thead th.sticky-col {
+  left: 0;
+  z-index: 35;
+  background: #F0F2F5;
+  border-right: 2px solid #CED0D4;
+  box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+}
+
+.matrix-table tbody td.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 15;
+  background: #FFFFFF;
+  border-right: 2px solid #CED0D4;
+  box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.06);
+}
+
+.matrix-table tbody tr:hover td {
+  background-color: #F7FAFF;
+}
+
+.matrix-table tbody tr:hover td.sticky-col {
+  background-color: #EFF5FF;
+}
+
+.matrix-table tbody td {
+  border-bottom: 1px solid #ECEEF2;
+  border-right: 1px solid #F0F2F5;
+}
+
+.matrix-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 22;
+  background: #F0F2F5;
+  border-top: 2px solid #CED0D4;
+  border-right: 1px solid #E4E6EB;
+  font-weight: 600;
+}
+
+.matrix-table tfoot td.sticky-col {
+  left: 0;
+  z-index: 36;
+  background: #E7F3FF;
+  border-right: 2px solid #CED0D4;
+}
+
+/* Compact Density Mode for 300+ rows */
+.matrix-compact tbody td,
+.matrix-compact tbody th {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  font-size: 12px;
+}
+
+.matrix-compact .matrix-cell-btn {
+  min-height: 28px;
+  padding: 2px 4px;
+}
+
+/* Smooth scrollbar */
+.fb-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.fb-scroll::-webkit-scrollbar-track {
+  background: #F0F2F5;
+}
+
+.fb-scroll::-webkit-scrollbar-thumb {
+  background: #BCC0C4;
+  border-radius: 9999px;
+}
+
+.fb-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8D949E;
+}
+
+/* Print CSS */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .fb-card {
+    box-shadow: none !important;
+    border: 1px solid #D8DADF !important;
+    break-inside: avoid;
+  }
+  .matrix-scroll-container {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

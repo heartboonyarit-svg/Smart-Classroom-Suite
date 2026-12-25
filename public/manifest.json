@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Smart Classroom Suite",
+  "short_name": "SmartClass",
+  "description": "ระบบเช็คงาน คะแนนสอบ วิเคราะห์ความรู้รายบุคคล และบอร์ดบริหารจัดการห้องเรียนเชื่อมต่อ Google Sheets",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F0F2F5",
+  "theme_color": "#1877F2",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
